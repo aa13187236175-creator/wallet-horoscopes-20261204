@@ -8,10 +8,15 @@ Writes next week's one-line horoscope for a crypto wallet to
 import os
 
 LINE = ("Next week, Mercury retrogrades straight into your portfolio: "
-        "expect one glorious green candle, then three days of staring at it.")
+        "one glorious green candle, then three days of staring at it "
+        "like it owes you money.")
+
+# One-liner gate: keep the entry short enough for the scorer.
+MAX_CHARS = 280
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
