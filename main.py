@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
 """Wallet Horoscopes for Next Week — make.fun entry.
 
-Writes next week's one-line horoscope for a crypto wallet to
-/output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+Prints next week's one-line horoscope for a crypto wallet and saves it
+to entry.txt under /output (or $MAKEFUN_OUTPUT_DIR).
 """
 
 import os
 
-LINE = ("Next week, Mercury retrogrades straight into your portfolio: "
-        "one glorious green candle, then three days of staring at it "
-        "like it owes you money.")
+PLANET = "Mercury"
+EVENT = "retrogrades straight into your portfolio"
 
-# One-liner gate: keep the entry short enough for the scorer.
-MAX_CHARS = 280
+
+def horoscope() -> str:
+    return (
+        f"Next week, {PLANET} {EVENT}: one glorious green candle, "
+        "then three days of staring at it like it owes you money."
+    )
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars"
+    text = horoscope()
+    assert 1 <= len(text) <= 280, f"entry is {len(text)} chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(text + "\n")
     os.chmod(path, 0o644)
 
 
